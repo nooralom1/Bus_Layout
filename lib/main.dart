@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'bloc/bus_layout_bloc.dart';
 import 'bloc/bus_layout_event.dart';
 import 'bloc/bus_layout_state.dart';
 import 'repositories/bus_layout_repository.dart';
-import 'widgets/seat_widget.dart';
-import 'widgets/space_widget.dart';
 import 'widgets/door_widget.dart';
 import 'widgets/driver_widget.dart';
+import 'widgets/seat_widget.dart';
+import 'widgets/space_widget.dart';
 
 void main() {
   runApp(const BusApp());
@@ -54,7 +55,9 @@ class _BusLayoutScreenState extends State<BusLayoutScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: currentApi == api1? const Text("Bus Layout Api-1"):const Text("Bus Layout Api-2"),
+        title: currentApi == api1
+            ? const Text("Bus Layout Api-1")
+            : const Text("Bus Layout Api-2"),
         centerTitle: true,
         actions: [
           IconButton(
@@ -68,17 +71,20 @@ class _BusLayoutScreenState extends State<BusLayoutScreen> {
           )
         ],
       ),
-      body: BlocBuilder<BusLayoutBloc, BusLayoutState>(
-        builder: (context, state) {
-          if (state is BusLayoutLoading) {
-            return const Center(child: CircularProgressIndicator());
-          } else if (state is BusLayoutLoaded) {
-            return _buildLayout(state.layout);
-          } else if (state is BusLayoutError) {
-            return Center(child: Text(state.message));
-          }
-          return const SizedBox();
-        },
+      body: Padding(
+        padding: const EdgeInsets.only(top: 50),
+        child: BlocBuilder<BusLayoutBloc, BusLayoutState>(
+          builder: (context, state) {
+            if (state is BusLayoutLoading) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (state is BusLayoutLoaded) {
+              return _buildLayout(state.layout);
+            } else if (state is BusLayoutError) {
+              return Center(child: Text(state.message));
+            }
+            return const SizedBox();
+          },
+        ),
       ),
     );
   }
@@ -90,7 +96,8 @@ class _BusLayoutScreenState extends State<BusLayoutScreen> {
       if (row is List) {
         maxCols = row.length > maxCols ? row.length : maxCols;
       } else if (row is Map) {
-        int maxKey = row.keys.map((e) => int.parse(e)).reduce((a, b) => a > b ? a : b);
+        int maxKey =
+            row.keys.map((e) => int.parse(e)).reduce((a, b) => a > b ? a : b);
         maxCols = (maxKey + 1) > maxCols ? (maxKey + 1) : maxCols;
       }
     }
@@ -105,7 +112,9 @@ class _BusLayoutScreenState extends State<BusLayoutScreen> {
               if (row is List) {
                 cell = index < row.length ? row[index] : {"type": "space"};
               } else if (row is Map) {
-                cell = row.containsKey(index.toString()) ? row[index.toString()] : {"type": "space"};
+                cell = row.containsKey(index.toString())
+                    ? row[index.toString()]
+                    : {"type": "space"};
               }
               return _buildCell(cell);
             }),

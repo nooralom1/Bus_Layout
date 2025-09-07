@@ -13,7 +13,8 @@ class DoorWidget extends StatelessWidget {
         color: Colors.grey[600],
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Icon(Icons.door_front_door, color: Colors.white, size: 28),
+      child: const Icon(Icons.door_sliding_outlined,
+          color: Colors.white, size: 28),
     );
   }
 }
